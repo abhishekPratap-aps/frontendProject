@@ -1,0 +1,211 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Luxury Background */
+body {
+    font-family: 'Poppins', sans-serif;
+    background:
+        radial-gradient(circle at top, rgba(212, 175, 55, 0.15), transparent 40%),
+        linear-gradient(135deg, #1c120b, #3b2a1a);
+    background-attachment: fixed;
+    color: #f5efe6;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.container {
+    padding: 20px;
+}
+
+/* Card */
+.card {
+    position: relative;
+    background: linear-gradient(145deg, #2a1b12, #3c2a1f);
+    border-radius: 16px;
+    padding: 40px 30px;
+    max-width: 420px;
+    text-align: center;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
+    animation: floatCard 6s ease-in-out infinite;
+}
+
+/* Floating Animation */
+@keyframes floatCard {
+    0% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-12px);
+    }
+
+    100% {
+        transform: translateY(0);
+    }
+}
+
+/* Animated Border */
+.card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 16px;
+    padding: 1px;
+    background: linear-gradient(120deg, transparent, #d4af37, transparent);
+    -webkit-mask:
+        linear-gradient(#000 0 0) content-box,
+        linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    animation: borderGlow 6s linear infinite;
+}
+
+@keyframes borderGlow {
+    0% {
+        background-position: 0%;
+    }
+
+    100% {
+        background-position: 200%;
+    }
+}
+
+/* Logo */
+.logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.4rem;
+    color: #d4af37;
+    letter-spacing: 2px;
+    text-shadow:
+        0 0 10px rgba(212, 175, 55, 0.4),
+        0 0 25px rgba(212, 175, 55, 0.2);
+}
+
+/* Steam Animation */
+.steam {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin: 10px 0;
+}
+
+.steam span {
+    width: 8px;
+    height: 40px;
+    background: rgba(245, 239, 230, 0.5);
+    border-radius: 50%;
+    filter: blur(4px);
+    animation: steam 3s infinite ease-in-out;
+}
+
+.steam span:nth-child(2) {
+    animation-delay: 0.5s;
+}
+
+.steam span:nth-child(3) {
+    animation-delay: 1s;
+}
+
+@keyframes steam {
+    0% {
+        opacity: 0;
+        transform: translateY(10px) scale(0.8);
+    }
+
+    50% {
+        opacity: 0.6;
+    }
+
+    100% {
+        opacity: 0;
+        transform: translateY(-30px) scale(1.2);
+    }
+}
+
+/* Text */
+.tagline {
+    font-style: italic;
+    margin: 15px 0;
+    color: #f1dca7;
+}
+
+.description {
+    font-size: 0.95rem;
+    color: #e6dccf;
+    margin-bottom: 25px;
+}
+
+/* Launch Badge */
+.launch {
+    background: rgba(212, 175, 55, 0.15);
+    color: #d4af37;
+    padding: 8px 16px;
+    border-radius: 20px;
+    display: inline-block;
+    margin-bottom: 25px;
+    font-weight: 500;
+}
+
+/* Signup */
+.signup {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.signup input {
+    padding: 12px;
+    border-radius: 8px;
+    border: none;
+    outline: none;
+}
+
+.signup button {
+    padding: 12px;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    background: #d4af37;
+    color: #2a1b12;
+    font-weight: 500;
+    transition: 0.3s;
+}
+
+.signup button:hover {
+    background: #b8962e;
+}
+
+/* Social */
+.social {
+    margin-top: 25px;
+    display: flex;
+    justify-content: center;
+    gap: 18px;
+}
+
+.social a {
+    color: #d4af37;
+    font-size: 1.3rem;
+    transition: 0.3s;
+}
+
+.social a:hover {
+    color: #f1dca7;
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+    .logo {
+        font-size: 2rem;
+    }
+
+    .card {
+        padding: 30px 20px;
+    }
+}
